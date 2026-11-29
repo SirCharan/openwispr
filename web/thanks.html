@@ -8,6 +8,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<script>
+  // Take the license key out of the address bar before the Google tag loads, so the tag never sees it.
+  (function () {
+    var u = new URLSearchParams(location.search), k = (u.get('license_key') || '').trim();
+    if (k) {
+      window.owKey = k;
+      try { sessionStorage.setItem('ow_key', k); } catch (e) {}
+      u.delete('license_key');
+      var rest = u.toString();
+      try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
+    } else {
+      try { window.owKey = sessionStorage.getItem('ow_key') || ''; } catch (e) { window.owKey = ''; }
+    }
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18539911767"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'AW-18539911767', { page_location: location.origin + location.pathname });
+</script>
 <style>
   :root {
     --bg: #F4EFE6;
@@ -75,12 +97,18 @@
   <p>Not for you? Ask for a refund within 7 days, no questions. See the <a href="https://charandeepkapoor.com/openwispr/refund">refund policy</a>.</p>
 </div>
 <script>
-  const q = new URLSearchParams(location.search), key = (q.get('license_key') || '').split(',')[0].trim();
+  const key = (window.owKey || '').split(',')[0].trim();
   const show = (id) => document.getElementById(id).classList.remove('hide');
   if (key) {
     document.getElementById('key').textContent = key;
     document.getElementById('activate').href = 'openwispr://license/activate?key=' + encodeURIComponent(key);
     show('with-key'); show('activate');
+    try {
+      if (!localStorage.getItem('ow_conv')) {
+        gtag('event', 'conversion', { send_to: 'AW-18539911767/_-FwCPKSz8EdENe0wohF', value: 15.0, currency: 'USD', page_location: location.origin + location.pathname });
+        localStorage.setItem('ow_conv', '1');
+      }
+    } catch (e) {}
     document.getElementById('copy').onclick = (e) => { navigator.clipboard.writeText(key); e.target.textContent = 'Copied'; };
   } else show('no-key');
 </script>

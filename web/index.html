@@ -19,6 +19,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18539911767"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'AW-18539911767');
+</script>
 <style>
   /* ---------- tokens: every colour on the page comes from here ---------- */
   :root {
@@ -1210,6 +1217,21 @@
     const q = new URLSearchParams(location.search);
     const tag = [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
     if (BUY_READY && tag) document.querySelectorAll('[data-buy]').forEach(a => { a.href = BUY_URL + '&metadata_src=' + tag; });
+  } catch (e) {}
+  // Google click ids: gclid/gbraid/wbraid from the landing URL, kept 90 days in localStorage, passed to checkout as metadata_*.
+  try {
+    const ID_OK = /^[A-Za-z0-9_-]{10,200}$/, KEYS = ['gclid', 'gbraid', 'wbraid'], KEEP = 90 * 864e5;
+    const q = new URLSearchParams(location.search);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('ow_gclick') || '{}') || {}; } catch (e) {}
+    KEYS.forEach(k => {
+      const v = q.get(k);
+      if (v && ID_OK.test(v)) saved[k] = { v: v, t: Date.now() };
+    });
+    KEYS.forEach(k => { if (saved[k] && !(Date.now() - saved[k].t < KEEP && ID_OK.test(saved[k].v))) delete saved[k]; });
+    try { localStorage.setItem('ow_gclick', JSON.stringify(saved)); } catch (e) {}
+    const extra = KEYS.filter(k => saved[k]).map(k => '&metadata_' + k + '=' + encodeURIComponent(saved[k].v)).join('');
+    if (BUY_READY && extra) document.querySelectorAll('[data-buy]').forEach(a => { a.href = a.href + extra; });
   } catch (e) {}
   document.querySelectorAll('[data-buy-pending]').forEach(el => { el.hidden = BUY_READY; });
 </script>
