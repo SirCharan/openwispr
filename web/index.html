@@ -295,27 +295,23 @@
   .vs .us { background: color-mix(in srgb, var(--accent) 6%, var(--paper)); }
   .vs td.us { color: var(--text); font-weight: 600; }
   .vs td small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px; }
-  .hero-vs { max-width: 680px; margin: var(--s5) auto 0; text-align: left; }
+  .hero-vs { max-width: 400px; margin: var(--s5) auto 0; text-align: left; }
   .hero-vs + .cta { margin-top: var(--s5); }
-  @media (min-width: 641px) { .hero .demo-stage { margin-top: var(--s6); } }
   .hero-vs caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .hero-vs thead td { width: 22%; padding: 0; }
-  .hero-vs thead th { width: auto; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: var(--s3); }
-  .hero-vs td, .hero-vs tbody th { padding: var(--s2) var(--s4); }
-  .hero-vs td { width: auto; }
+  .hero-vs td, .hero-vs tbody th { padding: var(--s3) var(--s4); vertical-align: middle; }
+  .hero-vs tbody th { width: 40%; }
+  .hero-vs td { width: auto; text-align: right; font-size: 24px; line-height: 1.2; }
   .hero-vs td small { display: inline; white-space: nowrap; margin-left: var(--s2); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .hero-vs td.us small { color: var(--accent-ink); }
   @media (max-width: 640px) {
-    .vs.hero-vs { display: table; }
-    .vs.hero-vs thead { position: static; width: auto; height: auto; overflow: visible; clip-path: none; display: table-header-group; }
+    .vs.hero-vs { display: table; table-layout: auto; }
     .vs.hero-vs tbody { display: table-row-group; }
     .vs.hero-vs tr { display: table-row; }
     .vs.hero-vs td::before { content: none; }
-    .vs.hero-vs thead td { width: 28%; }
-    .vs.hero-vs tbody th { letter-spacing: 0; grid-column: auto; }
-    .vs.hero-vs thead th, .hero-vs td, .hero-vs tbody th { padding: var(--s3) var(--s2); font-size: 13px; letter-spacing: .02em; }
-    .vs.hero-vs td small { display: block; white-space: normal; margin-left: 0; font-size: 13px; letter-spacing: 0; text-transform: none; }
-    .vs.hero-vs td { font-size: 15px; }
+    .vs.hero-vs td, .vs.hero-vs tbody th { padding: var(--s3) var(--s4); }
+    .vs.hero-vs tbody th { grid-column: auto; letter-spacing: 0; font-size: 13px; }
+    .vs.hero-vs td { font-size: 22px; }
+    .vs.hero-vs td small { font-size: 13px; letter-spacing: 0; text-transform: none; }
   }
   .band .points { margin-top: var(--s7); }
 
@@ -457,7 +453,6 @@
   <header class="hero">
     <p class="hero-meta"><b>v0.21.0</b> · on-device · pay once<span class="hm-wide"> · MIT source</span></p>
     <h1>Wispr Flow,<br /><em>paid once.</em></h1>
-    <p class="lede">Wispr Flow is $15 every month. <b>OpenWispr is $15 one time, and it runs on your Mac.</b></p>
 
     <div class="demo-stage">
       <div class="scene">
@@ -482,11 +477,10 @@
     </div>
 
     <table class="vs hero-vs">
-      <caption>What each costs over time</caption>
-      <thead><tr><td></td><th scope="col">per month</th><th scope="col">after 1 year</th><th scope="col">after 3 years</th></tr></thead>
+      <caption>Price: Wispr Flow and OpenWispr</caption>
       <tbody>
-        <tr><th scope="row">Wispr Flow</th><td>$15<small>billed monthly</small></td><td>$180</td><td>$540</td></tr>
-        <tr class="us"><th scope="row" class="us">OpenWispr</th><td class="us">$15<small>once</small></td><td class="us">$15</td><td class="us">$15</td></tr>
+        <tr><th scope="row">Wispr Flow</th><td>$15<small>billed monthly</small></td></tr>
+        <tr class="us"><th scope="row" class="us">OpenWispr</th><td class="us">$15<small>once</small></td></tr>
       </tbody>
     </table>
 
