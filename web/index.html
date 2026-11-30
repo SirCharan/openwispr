@@ -298,24 +298,6 @@
   .vs .us { background: color-mix(in srgb, var(--accent) 6%, var(--paper)); }
   .vs td.us { color: var(--text); font-weight: 600; }
   .vs td small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px; }
-  .hero-vs { max-width: 400px; margin: var(--s5) auto 0; text-align: left; }
-  .hero-vs + .cta { margin-top: var(--s5); }
-  .hero-vs caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .hero-vs td, .hero-vs tbody th { padding: var(--s3) var(--s4); vertical-align: middle; }
-  .hero-vs tbody th { width: 40%; }
-  .hero-vs td { width: auto; text-align: right; font-size: 24px; line-height: 1.2; }
-  .hero-vs td small { display: inline; white-space: nowrap; margin-left: var(--s2); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .hero-vs td.us small { color: var(--accent-ink); }
-  @media (max-width: 640px) {
-    .vs.hero-vs { display: table; table-layout: auto; }
-    .vs.hero-vs tbody { display: table-row-group; }
-    .vs.hero-vs tr { display: table-row; }
-    .vs.hero-vs td::before { content: none; }
-    .vs.hero-vs td, .vs.hero-vs tbody th { padding: var(--s3) var(--s4); }
-    .vs.hero-vs tbody th { grid-column: auto; letter-spacing: 0; font-size: 13px; }
-    .vs.hero-vs td { font-size: 22px; }
-    .vs.hero-vs td small { font-size: 13px; letter-spacing: 0; text-transform: none; }
-  }
   .band .points { margin-top: var(--s7); }
 
   /* ---------- install ---------- */
@@ -472,14 +454,6 @@
         </div>
       </div>
     </div>
-
-    <table class="vs hero-vs">
-      <caption>Price: Wispr Flow and OpenWispr</caption>
-      <tbody>
-        <tr><th scope="row">Wispr Flow</th><td>$15<small>billed monthly</small></td></tr>
-        <tr class="us"><th scope="row" class="us">OpenWispr</th><td class="us">$15<small>once</small></td></tr>
-      </tbody>
-    </table>
 
     <div class="cta">
       <a class="btn" data-buy="hero" href="https://checkout.dodopayments.com/buy/pdt_0Nsldx2KTXzQwxInGav79?quantity=1&amp;redirect_url=https://charandeepkapoor.com/openwispr/thanks">Buy OpenWispr, $15 once</a>
