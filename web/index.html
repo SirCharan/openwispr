@@ -287,6 +287,7 @@
   /* ---------- comparison: the one full-width band on the page ---------- */
   .band { border-top: 0; background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); padding: var(--s9) 0; }
   .band + section { border-top: 0; }
+  .band h2 { margin-bottom: var(--s6); }
   .vs { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
   .vs th, .vs td { padding: 20px 24px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; }
   .vs tbody tr:last-child th, .vs tbody tr:last-child td { border-bottom: 0; }
@@ -298,7 +299,6 @@
   .vs .us { background: color-mix(in srgb, var(--accent) 6%, var(--paper)); }
   .vs td.us { color: var(--text); font-weight: 600; }
   .vs td small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px; }
-  .band .points { margin-top: var(--s7); }
 
   /* ---------- install ---------- */
   .cmd-wide { width: 100%; box-shadow: var(--shadow); padding-left: 20px; }
@@ -464,7 +464,6 @@
 
   <section id="compare" class="band">
     <h2 class="xl">OpenWispr and Wispr Flow.</h2>
-    <p class="sub">Two things decide it: where your speech is processed, and how you pay.</p>
     <table class="vs" role="table">
       <thead role="rowgroup">
         <tr role="row">
@@ -482,20 +481,30 @@
         <tr role="row">
           <th scope="row" role="rowheader">Price</th>
           <td role="cell" class="us" data-who="OpenWispr">$15 once<small>One Mac. No subscription.</small></td>
-          <td role="cell" data-who="Wispr Flow">$15 per user per month<small>Billed monthly, or $12 per user per month billed annually.</small></td>
+          <td role="cell" data-who="Wispr Flow">$15 per user per month<small>$12 billed annually.</small></td>
         </tr>
         <tr role="row">
-          <th scope="row" role="rowheader">If it is not for you</th>
-          <td role="cell" class="us" data-who="OpenWispr">Full refund within 7 days<small>No free tier or trial: you pay first, then ask for your money back, no questions.</small></td>
-          <td role="cell" data-who="Wispr Flow">Free tier<small>With a weekly word limit.</small></td>
+          <th scope="row" role="rowheader">Refund</th>
+          <td role="cell" class="us" data-who="OpenWispr">7-day full refund<small>No trial. You pay first.</small></td>
+          <td role="cell" data-who="Wispr Flow">Free tier<small>Weekly word limit.</small></td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Offline</th>
+          <td role="cell" class="us" data-who="OpenWispr">Works offline<small>After a one-time model download.</small></td>
+          <td role="cell" data-who="Wispr Flow">Needs internet</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Source</th>
+          <td role="cell" class="us" data-who="OpenWispr">Open source<small>MIT, on GitHub.</small></td>
+          <td role="cell" data-who="Wispr Flow">Closed source</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Cleanup</th>
+          <td role="cell" class="us" data-who="OpenWispr">Built in, no AI<small>Fillers and capitals. Optional AI cleanup runs locally on Ollama.</small></td>
+          <td role="cell" data-who="Wispr Flow">In the cloud</td>
         </tr>
       </tbody>
     </table>
-    <ul class="points">
-      <li class="pt"><b>Cleanup, stated plainly</b>Filler removal and capitals are built in and need no AI. The deeper AI cleanup is optional and runs on a local Ollama model. An AI rewrite can use Ollama or your own API key.</li>
-      <li class="pt"><b>Works offline</b>After the one-time model download, OpenWispr dictates and transcribes with no network.</li>
-      <li class="pt"><b>Open source</b>OpenWispr's source is MIT on GitHub. You can read it or build it yourself.</li>
-    </ul>
   </section>
 
   <section class="tight proof">
