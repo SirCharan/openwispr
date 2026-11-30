@@ -210,25 +210,7 @@
   .ba .lc.raw::before { opacity: .3; }
   .ba-arrow { color: var(--accent); font-size: 26px; text-align: center; }
 
-  /* ---------- app screenshots (sample data only) ---------- */
-  .shot { margin: 0; }
-  .shot img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
-  .shot figcaption { color: var(--muted); font-size: 14px; line-height: 1.6; margin-top: var(--s3); max-width: var(--measure); }
-  .shot figcaption b { color: var(--text); font-weight: 600; }
-  .shots-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); margin-top: var(--s6); }
-
-  /* ---------- feature tracklist: a cassette J-card with two sides ---------- */
-  .jcard { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(7, auto); column-gap: var(--s7); }
-  .side { display: grid; grid-template-rows: subgrid; grid-row: span 7; }
-  .side-h { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding-bottom: var(--s3); border-bottom: 2px solid var(--text);
-    font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .side-h b { color: var(--text); font-weight: 700; }
-  .tl-list { list-style: none; display: grid; grid-template-rows: subgrid; grid-row: span 6; }
-  .tl-item { display: grid; grid-template-columns: 30px 1fr; column-gap: var(--s3); align-content: start; padding: 15px 0 17px; border-bottom: 1px solid var(--line); }
-  .tl-no { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .06em; padding-top: 6px; }
-  .tl-name { font-family: var(--serif); font-size: 18.5px; line-height: 1.3; color: var(--text); }
-  .tl-body { grid-column: 2; color: var(--muted); font-size: 14.5px; line-height: 1.6; margin-top: 3px; }
-  .tl-body code, .pt code, .a code, .step code { font-size: .9em; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; overflow-wrap: anywhere; }
+  .pt code, .a code, .step code { font-size: .9em; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; overflow-wrap: anywhere; }
 
   /* ---------- snippets (spoken phrase, then saved text) ---------- */
   .snip { display: grid; grid-template-columns: 1fr minmax(240px, 320px); gap: var(--s7); align-items: start; }
@@ -247,7 +229,6 @@
 
   /* ---------- meetings ---------- */
   .meet-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s6); }
-  .meet .shot { margin-bottom: var(--s7); }
   .ornaments { display: flex; align-items: center; gap: var(--s5); margin-bottom: var(--s6); flex-shrink: 0; }
   .reel { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--text); position: relative; flex-shrink: 0;
     background: radial-gradient(circle at center, var(--bg) 26%, var(--text) 27%, var(--text) 34%, var(--bg) 35%);
@@ -379,7 +360,6 @@
   @media (max-width: 900px) {
     .nav-link.wide { display: none; }
     .proof { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
-    .jcard { column-gap: var(--s6); }
     .points { grid-template-columns: repeat(2, 1fr); }
     .dev { grid-template-columns: 1fr; gap: var(--s6); }
     .faq { grid-template-columns: 1fr; gap: var(--s4); }
@@ -411,11 +391,6 @@
     .ba { grid-template-columns: 1fr; gap: var(--s3); }
     .ba .lc.raw, .ba .lc.master { transform: none; }
     .ba-arrow { transform: rotate(90deg); line-height: 1; }
-    .shots-2 { grid-template-columns: 1fr; gap: var(--s5); }
-    .jcard { display: block; }
-    .side { display: block; }
-    .side + .side { margin-top: var(--s6); }
-    .tl-list { display: block; }
     .snip { grid-template-columns: 1fr; }
     .snip-say { white-space: normal; }
     .points, .who { grid-template-columns: 1fr; gap: var(--s5); }
@@ -459,7 +434,6 @@
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="#"><span>O</span>penWispr</a>
     <div class="nav-links">
-      <a class="nav-link wide" href="#features">Features</a>
       <a class="nav-link wide" href="#meetings">Meetings</a>
       <a class="nav-link wide" href="#developers">Developers</a>
       <a class="nav-link" href="#pricing">Pricing</a>
@@ -514,6 +488,42 @@
     </div>
   </header>
 
+  <section id="compare" class="band">
+    <h2 class="xl">OpenWispr and Wispr Flow.</h2>
+    <p class="sub">Two things decide it: where your speech is processed, and how you pay.</p>
+    <table class="vs" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <td role="presentation"></td>
+          <th scope="col" role="columnheader" class="us">OpenWispr</th>
+          <th scope="col" role="columnheader">Wispr Flow</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th scope="row" role="rowheader">Processing</th>
+          <td role="cell" class="us" data-who="OpenWispr">On your Mac<small>Audio and text stay there.</small></td>
+          <td role="cell" data-who="Wispr Flow">In the cloud</td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">Price</th>
+          <td role="cell" class="us" data-who="OpenWispr">$15 once<small>One Mac. No subscription.</small></td>
+          <td role="cell" data-who="Wispr Flow">$15 per user per month<small>Billed monthly, or $12 per user per month billed annually.</small></td>
+        </tr>
+        <tr role="row">
+          <th scope="row" role="rowheader">If it is not for you</th>
+          <td role="cell" class="us" data-who="OpenWispr">Full refund within 7 days<small>No free tier or trial: you pay first, then ask for your money back, no questions.</small></td>
+          <td role="cell" data-who="Wispr Flow">Free tier<small>With a weekly word limit.</small></td>
+        </tr>
+      </tbody>
+    </table>
+    <ul class="points">
+      <li class="pt"><b>Cleanup, stated plainly</b>Filler removal and capitals are built in and need no AI. The deeper AI cleanup is optional and runs on a local Ollama model. An AI rewrite can use Ollama or your own API key.</li>
+      <li class="pt"><b>Works offline</b>After the one-time model download, OpenWispr dictates and transcribes with no network.</li>
+      <li class="pt"><b>Open source</b>OpenWispr's source is MIT on GitHub. You can read it or build it yourself.</li>
+    </ul>
+  </section>
+
   <section class="tight proof">
     <div>
       <div class="stats">
@@ -527,7 +537,6 @@
           <span class="unit">wpm · you type</span>
         </div>
       </div>
-      <p class="note">More than three times faster, before you count the backspacing.</p>
     </div>
     <div class="works">
       <p class="label">Works in any text field</p>
@@ -752,94 +761,6 @@
         I think we should move the launch to Thursday and tell the whole team.<span class="caret" style="margin-left:3px"></span>
       </div>
     </div>
-    <p class="note">The tighter sentence shown here is the <b>optional AI cleanup</b>. It is off until you turn it on, and it runs on a local Ollama model. Your dictionary fixes names and jargon either way.</p>
-  </section>
-
-  <section>
-    <h2>The app behind the key.</h2>
-    <p class="sub">Every dictation is saved on your Mac and searchable. These are real windows from OpenWispr, filled with sample data.</p>
-    <figure class="shot">
-      <img src="https://charandeepkapoor.com/openwispr/shots/app-light-dictations.jpg" width="1600" height="1120" loading="lazy" decoding="async"
-        alt="The OpenWispr Dictations window: a sidebar, five totals across the top including day streak and average words per minute, a search field, and today's dictations listed with their times." />
-      <figcaption><b>Dictations.</b> Your history with search, and running totals for words, pace and streak.</figcaption>
-    </figure>
-    <div class="shots-2">
-      <figure class="shot">
-        <img src="https://charandeepkapoor.com/openwispr/shots/app-light-insights.jpg" width="1600" height="1120" loading="lazy" decoding="async"
-          alt="The OpenWispr Insights window: speaking pace, a bar chart of words per day over 14 days, meeting totals, the apps you dictate into, and a streak grid." />
-        <figcaption><b>Insights.</b> Pace, words per day, and the apps you dictate into.</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="https://charandeepkapoor.com/openwispr/shots/app-dark-dictations.jpg" width="1600" height="1120" loading="lazy" decoding="async"
-          alt="The same OpenWispr Dictations window in the dark theme." />
-        <figcaption><b>Dark theme.</b> The same window after sunset.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="kicker">Features</div>
-    <h2 class="xl">Twelve things, done right.</h2>
-    <div class="jcard">
-      <div class="side">
-        <div class="side-h"><b>Side A</b><span>Dictation</span></div>
-        <ol class="tl-list">
-          <li class="tl-item">
-            <span class="tl-no">01</span><span class="tl-name">On-device Whisper</span>
-            <p class="tl-body">Speech is transcribed on your Mac through WhisperKit. No account. After the one-time model download it works offline.</p>
-          </li>
-          <li class="tl-item">
-            <span class="tl-no">02</span><span class="tl-name">Live preview</span>
-            <p class="tl-body">A floating pill shows your words while you speak. Release the key and the text pastes at the cursor.</p>
-          </li>
-          <li class="tl-item">
-            <span class="tl-no">03</span><span class="tl-name">Tidy by default</span>
-            <p class="tl-body">Fillers removed and sentences capitalised with no AI model. An AI cleanup and a rewrite style are there if you want them.</p>
-          </li>
-          <li class="tl-item">
-            <span class="tl-no">04</span><span class="tl-name">Learns your words</span>
-            <p class="tl-body">A custom dictionary for product names, teammates and jargon. Add a term once and it is typed right.</p>
-          </li>
-          <li class="tl-item">
-            <span class="tl-no">05</span><span class="tl-name">Snippets</span>
-            <p class="tl-body">Say "add my email" and your address pastes itself. Set a phrase once for your links and your sign-off.</p>
-          </li>
-          <li class="tl-item">
-            <span class="tl-no">06</span><span class="tl-name">13 languages</span>
-            <p class="tl-body">Auto-detected or pinned. Speak Hindi and get Roman script, or have your speech translated to English.</p>
-          </li>
-        </ol>
-      </div>
-      <div class="side">
-        <div class="side-h"><b>Side B</b><span>Around it</span></div>
-        <ol class="tl-list" start="7">
-          <li class="tl-item">
-            <span class="tl-no">07</span><span class="tl-name">History and Insights</span>
-            <p class="tl-body">Every dictation saved and searchable. Insights shows your pace, words per day and where you dictate.</p>
-          </li>
-          <li class="tl-item">
-            <span class="tl-no">08</span><span class="tl-name">Quiet where you want it</span>
-            <p class="tl-body">Turn dictation off per app, switch sound cues on or off, and pick the light or dark theme.</p>
-          </li>
-          <li class="tl-item">
-            <span class="tl-no">09</span><span class="tl-name">Hands-free and recovery</span>
-            <p class="tl-body">Double-tap the trigger to dictate until the next tap. The pill warns "Mic is silent". A failed dictation is kept so you can retry it.</p>
-          </li>
-          <li class="tl-item">
-            <span class="tl-no">10</span><span class="tl-name">Agent skill and CLI</span>
-            <p class="tl-body">An <code>openwispr</code> command with JSON output, and a skill that lets a coding agent read your history. <a class="tap" href="#developers">See Developers.</a></p>
-          </li>
-          <li class="tl-item">
-            <span class="tl-no">11</span><span class="tl-name">Updates in the app</span>
-            <p class="tl-body">New versions arrive inside the app through Sparkle. Check from the menu, or let it check by itself.</p>
-          </li>
-          <li class="tl-item">
-            <span class="tl-no">12</span><span class="tl-name">Ready at login</span>
-            <p class="tl-body">Launch at login is on by default, and the speech model loads faster after its first run.</p>
-          </li>
-        </ol>
-      </div>
-    </div>
   </section>
 
   <section id="snippets">
@@ -873,7 +794,7 @@
       <div>
         <div class="kicker">Meetings</div>
         <h2 class="xl">The minutes write themselves.</h2>
-        <p class="sub">OpenWispr records your mic and the call's audio on your Mac, labels who said what, and saves the transcript as Markdown in <code>~/Documents/OpenWispr</code>. No bot joins the call.</p>
+        <p class="sub">OpenWispr records your mic and the call's audio on your Mac, labels who said what, and saves the transcript as Markdown. No bot joins the call.</p>
       </div>
       <div class="ornaments" aria-hidden="true">
         <div class="reel"></div>
@@ -888,18 +809,10 @@
         <div class="reel"></div>
       </div>
     </div>
-    <figure class="shot">
-      <img src="https://charandeepkapoor.com/openwispr/shots/app-light-meetings.jpg" width="1600" height="1120" loading="lazy" decoding="async"
-        alt="The OpenWispr Meetings window: a past meeting in the list, totals for duration, questions per hour, fillers per minute and interruptions, talk share for three speakers, and a timestamped transcript labelled by speaker." />
-      <figcaption>A sample meeting. Talk share per speaker on top, the transcript below.</figcaption>
-    </figure>
     <ul class="points">
-      <li class="pt"><b>Offers to record</b>It spots a Zoom, Google Meet or Teams call and asks "Start recording?". You can say yes once, or always for that app.</li>
-      <li class="pt"><b>Real speaker names</b>Zoom names are read through Accessibility. Google Meet names come from a small Chrome extension that ships with the app and is loaded unpacked. Other calls get Speaker A, B and so on.</li>
-      <li class="pt"><b>Per-meeting stats</b>Talk share, pace, turns and longest monologue for each speaker, plus questions and interruptions for the call.</li>
-      <li class="pt"><b>Summaries</b>A summary uses a local Ollama model or your own OpenAI or OpenRouter key. Macs with Apple Intelligence on macOS 26 summarise on-device with no setup.</li>
-      <li class="pt"><b>Stops by itself</b>On Google Meet, recording stops about 10 seconds after you leave. Any call stops after 10 minutes of silence.</li>
-      <li class="pt"><b>Warns on a silent call</b>If you are talking and nothing arrives from the other side, a banner says "No audio from the call is being captured".</li>
+      <li class="pt"><b>Offers to record</b>It spots a Zoom, Google Meet or Teams call and asks "Start recording?".</li>
+      <li class="pt"><b>Real speaker names</b>Zoom names are read through Accessibility, Google Meet names come from a small Chrome extension. Other calls get Speaker A, B and so on.</li>
+      <li class="pt"><b>Summaries</b>A summary uses a local Ollama model or your own OpenAI or OpenRouter key.</li>
     </ul>
   </section>
 
@@ -964,42 +877,6 @@
       </div>
     </div>
     <p class="note price-why">Why pay for open source? The licence covers the ready-made build and its updates. The source is MIT, and a build you make from source needs no key.</p>
-  </section>
-
-  <section id="compare" class="band">
-    <h2 class="xl">OpenWispr and Wispr Flow.</h2>
-    <p class="sub">Two things decide it: where your speech is processed, and how you pay.</p>
-    <table class="vs" role="table">
-      <thead role="rowgroup">
-        <tr role="row">
-          <td role="presentation"></td>
-          <th scope="col" role="columnheader" class="us">OpenWispr</th>
-          <th scope="col" role="columnheader">Wispr Flow</th>
-        </tr>
-      </thead>
-      <tbody role="rowgroup">
-        <tr role="row">
-          <th scope="row" role="rowheader">Processing</th>
-          <td role="cell" class="us" data-who="OpenWispr">On your Mac<small>Audio and text stay there.</small></td>
-          <td role="cell" data-who="Wispr Flow">In the cloud</td>
-        </tr>
-        <tr role="row">
-          <th scope="row" role="rowheader">Price</th>
-          <td role="cell" class="us" data-who="OpenWispr">$15 once<small>One Mac. No subscription.</small></td>
-          <td role="cell" data-who="Wispr Flow">$15 per user per month<small>Billed monthly, or $12 per user per month billed annually.</small></td>
-        </tr>
-        <tr role="row">
-          <th scope="row" role="rowheader">If it is not for you</th>
-          <td role="cell" class="us" data-who="OpenWispr">Full refund within 7 days<small>No free tier or trial: you pay first, then ask for your money back, no questions.</small></td>
-          <td role="cell" data-who="Wispr Flow">Free tier<small>With a weekly word limit.</small></td>
-        </tr>
-      </tbody>
-    </table>
-    <ul class="points">
-      <li class="pt"><b>Cleanup, stated plainly</b>Filler removal and capitals are built in and need no AI. The deeper AI cleanup is optional and runs on a local Ollama model. An AI rewrite can use Ollama or your own API key.</li>
-      <li class="pt"><b>Works offline</b>After the one-time model download, OpenWispr dictates and transcribes with no network.</li>
-      <li class="pt"><b>Open source</b>OpenWispr's source is MIT on GitHub. You can read it or build it yourself.</li>
-    </ul>
   </section>
 
   <section id="install">
@@ -1202,7 +1079,7 @@
 
     // 1. section reveal: gsap.from so the natural (visible) state is the fallback
     gsap.utils.toArray('section').forEach(function (sec) {
-      var items = sec.querySelectorAll('.lc, .stat, .shot, .tl-item, .pt, .step, .ticket, .vs, .term, .who li, .faq details, h2, .kicker, .sub, .ba-arrow');
+      var items = sec.querySelectorAll('.lc, .stat, .pt, .step, .ticket, .vs, .term, .who li, .faq details, h2, .kicker, .sub, .ba-arrow');
       gsap.from(items.length ? items : [sec], {
         y: 22, opacity: 0, duration: .55, ease: 'power2.out', stagger: .04,
         immediateRender: false, // never pre-hide: opacity:0 is applied only when the trigger fires
