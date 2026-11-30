@@ -29,6 +29,9 @@
   function gtag() { dataLayer.push(arguments); }
   gtag('js', new Date());
   gtag('config', 'AW-18539911767', { page_location: location.origin + location.pathname });
+  // Loaded here, after the licence key was stripped above. Empty means GA4 is off. Clarity is not loaded on this page: it would replay the key.
+  const GA4_ID = '';
+  if (GA4_ID) gtag('config', GA4_ID, { page_location: location.origin + location.pathname });
 </script>
 <style>
   :root {
@@ -106,6 +109,7 @@
     try {
       if (!localStorage.getItem('ow_conv')) {
         gtag('event', 'conversion', { send_to: 'AW-18539911767/_-FwCPKSz8EdENe0wohF', value: 15.0, currency: 'USD', page_location: location.origin + location.pathname });
+        if (GA4_ID) gtag('event', 'purchase', { value: 15, currency: 'USD' });
         localStorage.setItem('ow_conv', '1');
       }
     } catch (e) {}

@@ -25,6 +25,21 @@
   function gtag() { dataLayer.push(arguments); }
   gtag('js', new Date());
   gtag('config', 'AW-18539911767');
+  // Behaviour tracking. An empty ID means that tool is not loaded and its events are no-ops.
+  const GA4_ID = '';
+  const CLARITY_ID = '';
+  if (GA4_ID) gtag('config', GA4_ID);
+  if (CLARITY_ID) {
+    (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CLARITY_ID);
+  }
+  function track(name, params) {
+    try {
+      if (GA4_ID) gtag('event', name, Object.assign({ transport_type: 'beacon' }, params || {}));
+      if (CLARITY_ID) clarity('event', name);
+    } catch (e) {}
+  }
 </script>
 <style>
   /* ---------- tokens: every colour on the page comes from here ---------- */
@@ -76,7 +91,8 @@
   .nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; color: var(--muted); text-decoration: none;
     font-size: 14.5px; border-radius: 8px; transition: color .15s, background-color .15s; white-space: nowrap; }
   .nav-link:hover { color: var(--text); background: var(--surface); }
-  .nav-link.get { color: var(--accent-ink); font-weight: 600; }
+  .nav-link.get { background: var(--accent-ink); color: var(--paper); font-weight: 600; margin-left: var(--s2); }
+  .nav-link.get:hover { background: var(--accent-deep); color: var(--paper); }
 
   /* ---------- hero ---------- */
   .hero { padding: clamp(44px, 6.5vw, 84px) 0 clamp(52px, 6.5vw, 88px); text-align: center; }
@@ -137,6 +153,7 @@
     transition: color .15s, border-color .15s, background-color .15s; }
   .copy:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
   .copy.done { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .mac-note { display: none; flex-basis: 100%; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
   .quiet { flex-basis: 100%; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
   .ver-note { flex-basis: 100%; color: var(--muted); font-size: 13.5px; line-height: 1.6; max-width: 74ch; margin: 0 auto; text-wrap: balance; }
 
@@ -382,6 +399,7 @@
     .band, .closing { padding: 64px 0; }
     .nav-link.mid { display: none; }
     .nav-link { padding: 0 9px; }
+    .mac-note { display: block; }
     h1 { letter-spacing: -1.5px; }
     .scene { flex-direction: column; gap: var(--s4); width: 100%; }
     .field { width: 100%; flex: none; }
@@ -447,7 +465,8 @@
       <a class="nav-link" href="#pricing">Pricing</a>
       <a class="nav-link mid" href="#compare">Compare</a>
       <a class="nav-link" href="#faq">FAQ</a>
-      <a class="nav-link" href="https://github.com/SirCharan/openwispr" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="nav-link mid" href="https://github.com/SirCharan/openwispr" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="nav-link get" data-buy="nav" href="https://checkout.dodopayments.com/buy/pdt_0Nsldx2KTXzQwxInGav79?quantity=1&amp;redirect_url=https://charandeepkapoor.com/openwispr/thanks">Buy $15</a>
     </div>
   </nav>
 </header>
@@ -456,6 +475,7 @@
 
   <header class="hero">
     <h1>Wispr Flow,<br /><em>paid once.</em></h1>
+    <p class="lede">Dictation for Mac: hold a key, speak, and your words appear as clean text in any app.</p>
 
     <div class="demo-stage">
       <div class="scene">
@@ -488,8 +508,9 @@
     </table>
 
     <div class="cta">
-      <a class="btn" data-buy href="https://checkout.dodopayments.com/buy/pdt_0Nsldx2KTXzQwxInGav79?quantity=1&amp;redirect_url=https://charandeepkapoor.com/openwispr/thanks">Buy OpenWispr, $15 once</a>
-      <p class="quiet"><b>7-day money-back, no questions</b> · one Mac · MIT source · macOS 14+ · Apple Silicon · Not affiliated with Wispr Flow</p>
+      <a class="btn" data-buy="hero" href="https://checkout.dodopayments.com/buy/pdt_0Nsldx2KTXzQwxInGav79?quantity=1&amp;redirect_url=https://charandeepkapoor.com/openwispr/thanks">Buy OpenWispr, $15 once</a>
+      <p class="quiet"><b>Not for you? Full refund within 7 days, no questions.</b> You pay first, there is no trial · one Mac · MIT source · macOS 14+ · Apple Silicon · Not affiliated with Wispr Flow</p>
+      <p class="mac-note">Mac only. On your phone? <a class="tap" href="mailto:?subject=OpenWispr%20for%20Mac&amp;body=https%3A%2F%2Fcharandeepkapoor.com%2Fopenwispr">Email me the link</a>.</p>
     </div>
   </header>
 
@@ -925,7 +946,7 @@
         <p class="amt">$15 <span>once</span></p>
         <p>One licence for life, for one Mac. No subscription.</p>
         <div class="t-actions">
-          <a class="btn" data-buy href="https://checkout.dodopayments.com/buy/pdt_0Nsldx2KTXzQwxInGav79?quantity=1&amp;redirect_url=https://charandeepkapoor.com/openwispr/thanks">Buy OpenWispr, $15 once</a>
+          <a class="btn" data-buy="pricing" href="https://checkout.dodopayments.com/buy/pdt_0Nsldx2KTXzQwxInGav79?quantity=1&amp;redirect_url=https://charandeepkapoor.com/openwispr/thanks">Buy OpenWispr, $15 once</a>
         </div>
         <p class="pending"><b>7-day money-back, no questions.</b> Tax, if any, is shown at checkout.</p>
       </div>
@@ -968,8 +989,8 @@
           <td role="cell" data-who="Wispr Flow">$15 per user per month<small>Billed monthly, or $12 per user per month billed annually.</small></td>
         </tr>
         <tr role="row">
-          <th scope="row" role="rowheader">Free to start</th>
-          <td role="cell" class="us" data-who="OpenWispr">No free tier<small>7-day money-back, no questions.</small></td>
+          <th scope="row" role="rowheader">If it is not for you</th>
+          <td role="cell" class="us" data-who="OpenWispr">Full refund within 7 days<small>No free tier or trial: you pay first, then ask for your money back, no questions.</small></td>
           <td role="cell" data-who="Wispr Flow">Free tier<small>With a weekly word limit.</small></td>
         </tr>
       </tbody>
@@ -1016,7 +1037,7 @@
       </details>
       <details>
         <summary>Can I try it before I pay?<span class="chev" aria-hidden="true">›</span></summary>
-        <div class="a">No. You pay first, and you have 7 days to ask for your money back, no questions. The app needs a licence key before it dictates or records a meeting. If you run an older version, the 0.21 update asks for a key too. Everything you already captured stays readable.</div>
+        <div class="a"><b>Your way to try it is the 7-day full refund, no questions.</b> There is no free trial: you pay first, and the app needs a licence key before it dictates or records a meeting. If you run an older version, the 0.21 update asks for a key too. Everything you already captured stays readable.</div>
       </details>
       <details>
         <summary>Are there early-bird codes?<span class="chev" aria-hidden="true">›</span></summary>
@@ -1056,7 +1077,7 @@
   <section class="closing">
     <h2 class="xl">Your voice. Your Mac. <em>Nothing else.</em></h2>
     <div class="cta">
-      <a class="btn" data-buy href="https://checkout.dodopayments.com/buy/pdt_0Nsldx2KTXzQwxInGav79?quantity=1&amp;redirect_url=https://charandeepkapoor.com/openwispr/thanks">Buy OpenWispr, $15 once</a>
+      <a class="btn" data-buy="closing" href="https://checkout.dodopayments.com/buy/pdt_0Nsldx2KTXzQwxInGav79?quantity=1&amp;redirect_url=https://charandeepkapoor.com/openwispr/thanks">Buy OpenWispr, $15 once</a>
       <p class="quiet"><b>7-day money-back, no questions</b> · tax shown at checkout · one Mac · MIT source · macOS 14+ · Apple Silicon</p>
     </div>
   </section>
@@ -1234,6 +1255,33 @@
     if (BUY_READY && extra) document.querySelectorAll('[data-buy]').forEach(a => { a.href = a.href + extra; });
   } catch (e) {}
   document.querySelectorAll('[data-buy-pending]').forEach(el => { el.hidden = BUY_READY; });
+  // Tracking only: these listeners never cancel or delay the click, so navigation to Dodo is untouched.
+  document.querySelectorAll('[data-buy]').forEach(a => a.addEventListener('click', () => track('buy_click', { position: a.dataset.buy })));
+  document.querySelectorAll('.faq details').forEach((d, i) => d.addEventListener('toggle', () => {
+    if (d.open) track('faq_open', { question_index: i + 1, question: d.querySelector('summary').firstChild.textContent });
+  }));
+  document.addEventListener('copy', () => {
+    const m = String(getSelection()).match(/EARLY\d+/);
+    if (m && document.querySelector('.codes').contains(getSelection().anchorNode)) track('coupon_copy', { code: m[0] });
+  });
+  const fired = {};
+  const once = (k, name, params) => { if (!fired[k]) { fired[k] = 1; track(name, params); } };
+  addEventListener('scroll', () => {
+    const p = (scrollY + innerHeight) / document.documentElement.scrollHeight * 100;
+    [25, 50, 75, 100].forEach(t => { if (p >= (t === 100 ? 99 : t)) once('s' + t, 'scroll_depth', { percent: t }); });
+  }, { passive: true });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      if (e.target.matches('#compare .vs')) once('compare', 'compare_view');
+      else once('sec' + e.target.id, 'section_view', { section_id: e.target.id });
+    }), { rootMargin: '-40% 0px -40% 0px' }); // a section counts as viewed when it crosses the middle of the screen
+    document.querySelectorAll('section[id], .hero, .closing, #compare .vs').forEach(el => {
+      if (!el.id && !el.matches('#compare .vs')) el.id = el.classList.contains('hero') ? 'hero' : 'closing';
+      io.observe(el);
+    });
+  }
 </script>
 </body>
 </html>
